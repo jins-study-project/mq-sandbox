@@ -6,6 +6,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           echo ok && sleep 15
-          if [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then echo "fail in queue"; exit 1; fi
+          if [ "$GITHUB_EVENT_NAME" = "merge_group" ] && [ -f FAIL_IN_QUEUE ]; then echo "fail in queue"; exit 1; fi
