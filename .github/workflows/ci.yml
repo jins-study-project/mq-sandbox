@@ -6,4 +6,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: echo ok && sleep 15
+      - run: |
+          echo ok && sleep 15
+          if [ "$GITHUB_EVENT_NAME" = "merge_group" ]; then echo "fail in queue"; exit 1; fi
